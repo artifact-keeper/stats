@@ -11,7 +11,7 @@ Adoption and community metrics for Artifact Keeper open-source projects, collect
 [a GitHub Actions workflow](.github/workflows/update.yml) and committed back to this repo.
 Charts and numbers below regenerate on every run.
 
-Last updated: **2026-11-21 14:45 UTC**
+Last updated: **2026-11-22 14:41 UTC**
 
 Data lives in [`data/`](data/) as plain CSV so it can be dropped into a spreadsheet or deck.
 Chart images are in [`charts/`](charts/) as PNG and SVG. Machine-readable latest numbers are in
@@ -24,18 +24,18 @@ Repository: [artifact-keeper/artifact-keeper](https://github.com/artifact-keeper
 
 | Metric | Now | 30-day change |
 |---|---:|---:|
-| GitHub stars | 1,313 | +139 |
-| Forks | 189 | +28 |
-| Contributors | 92 | +11 |
-| Docker Hub pulls (all images) | 524,821 | +174,816 |
-| Docker Hub pulls (`backend`) | 203,408 | +77,697 |
-| Binary release downloads | 8,022 | +4,347 |
-| Stable releases shipped | 64 | +14 |
-| Merged pull requests | 2,960 | +676 |
-| Closed issues | 2,828 | +659 |
-| Discussions | 73 | +8 |
-| Unique visitors, last 28 days | 9,196 |  |
-| Unique git cloners, last 28 days | 5,739 |  |
+| GitHub stars | 1,314 | +133 |
+| Forks | 190 | +29 |
+| Contributors | 93 | +12 |
+| Docker Hub pulls (all images) | 530,362 | +177,458 |
+| Docker Hub pulls (`backend`) | 205,755 | +78,897 |
+| Binary release downloads | 8,735 | +4,610 |
+| Stable releases shipped | 64 | +13 |
+| Merged pull requests | 2,978 | +681 |
+| Closed issues | 2,851 | +672 |
+| Discussions | 73 | +7 |
+| Unique visitors, last 28 days | 9,221 |  |
+| Unique git cloners, last 28 days | 5,799 |  |
 
 30-day change needs 30 days of snapshots; it fills in as history accumulates.
 
