@@ -1,27 +1,27 @@
 {
-  "updated": "2026-11-22 14:41 UTC",
+  "updated": "2026-11-23 18:22 UTC",
   "projects": {
     "artifact-keeper": {
-      "clones": 1765,
-      "clones_unique": 248,
-      "views": 373,
-      "views_unique": 136,
-      "closed_issues": 2851,
+      "clones": 2616,
+      "clones_unique": 174,
+      "views": 426,
+      "views_unique": 240,
+      "closed_issues": 2880,
       "contributors": 93,
-      "discussions": 73,
-      "docker_pulls:artifactkeeper/backend": 205755,
-      "docker_pulls:artifactkeeper/openscap": 171213,
-      "docker_pulls:artifactkeeper/scanner-adapter": 99112,
-      "docker_pulls:artifactkeeper/web": 54282,
-      "docker_pulls_total": 530362,
-      "forks": 190,
-      "merged_prs": 2978,
-      "open_issues": 226,
-      "open_prs": 64,
-      "release_downloads": 8735,
+      "discussions": 74,
+      "docker_pulls:artifactkeeper/backend": 208061,
+      "docker_pulls:artifactkeeper/openscap": 172810,
+      "docker_pulls:artifactkeeper/scanner-adapter": 100337,
+      "docker_pulls:artifactkeeper/web": 54590,
+      "docker_pulls_total": 535798,
+      "forks": 192,
+      "merged_prs": 2995,
+      "open_issues": 212,
+      "open_prs": 70,
+      "release_downloads": 9237,
       "releases": 64,
-      "stars": 1314,
-      "watchers": 8
+      "stars": 1317,
+      "watchers": 7
     }
   }
 }
