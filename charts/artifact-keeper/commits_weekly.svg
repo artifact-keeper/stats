@@ -399,8 +399,8 @@ z
    <g id="patch_48">
     <path d="M 597.009959 276.817773 
 L 606.31489 276.817773 
-L 606.31489 265.294904 
-L 597.009959 265.294904 
+L 606.31489 260.685756 
+L 597.009959 260.685756 
 z
 " clip-path="url(#p54d28ddcaa)" style="fill: #2a78d6"/>
    </g>
@@ -1341,7 +1341,7 @@ L 633.426076 276.817773
 " style="fill: none; stroke: #e8e7e3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_22">
-    <!-- 3,102 commits total   ·   522 in the last 4 full weeks -->
+    <!-- 3,106 commits total   ·   522 in the last 4 full weeks -->
     <g style="fill: #52514e" transform="translate(36.98 37.348237) scale(0.105 -0.105)">
      <defs>
       <path id="DejaVuSans-16" d="M 2597 2516 
@@ -1560,7 +1560,7 @@ z
      <use xlink:href="#DejaVuSans-f" transform="translate(63.625 0)"/>
      <use xlink:href="#DejaVuSans-14" transform="translate(95.40625 0)"/>
      <use xlink:href="#DejaVuSans-13" transform="translate(159.03125 0)"/>
-     <use xlink:href="#DejaVuSans-15" transform="translate(222.65625 0)"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(222.65625 0)"/>
      <use xlink:href="#DejaVuSans-3" transform="translate(286.28125 0)"/>
      <use xlink:href="#DejaVuSans-46" transform="translate(318.0625 0)"/>
      <use xlink:href="#DejaVuSans-52" transform="translate(373.046875 0)"/>
