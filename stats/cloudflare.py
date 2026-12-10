@@ -5,6 +5,12 @@ so requests to that host, by the visitor's country, are the closest thing to
 "installs by region" that exists. Cloudflare keeps this per-request data for a
 few days only, so it is snapshotted daily into data/<project>/cf_<host>.csv.
 
+The same requests are also grouped by the client's network (ASN), e.g. "AMAZON-02"
+or "SIEMENS-AG", into cf_<host>_asn.csv and cf_zone_asn.csv. Enterprises that run
+their own network show up by name; home ISPs and clouds do not identify anyone.
+Only per-network counts are stored, never IPs. This uses a separate query, so a
+plan without ASN fields loses only the ASN files.
+
 Needs CLOUDFLARE_API_TOKEN (Zone > Analytics > Read) and CLOUDFLARE_ZONE_ID.
 Skipped silently when either is missing.
 """
@@ -14,6 +20,7 @@ import csv
 import datetime as dt
 import json
 import os
+import sys
 import urllib.request
 from pathlib import Path
 
@@ -46,6 +53,83 @@ query($zone: String!, $start: Date!, $end: Date!, $host: String!) {
 """
 
 
+ASN_QUERY = """
+query($zone: String!, $start: Date!, $end: Date!, $host: String!) {
+  viewer {
+    zones(filter: {zoneTag: $zone}) {
+      zoneAsn: httpRequestsAdaptiveGroups(
+        limit: 10000,
+        filter: {date_geq: $start, date_leq: $end, requestSource: "eyeball"}
+      ) {
+        count
+        dimensions { date clientAsn clientASNDescription }
+      }
+      hostAsn: httpRequestsAdaptiveGroups(
+        limit: 10000,
+        filter: {date_geq: $start, date_leq: $end, clientRequestHTTPHost: $host, requestSource: "eyeball",
+                 edgeResponseStatus_in: [200, 301, 302, 307, 308]}
+      ) {
+        count
+        dimensions { date clientAsn clientASNDescription }
+      }
+    }
+  }
+}
+"""
+
+
+def _post(token: str, query: str, variables: dict) -> dict:
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    req = urllib.request.Request(CF_GRAPHQL, data=body, method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                                          "User-Agent": "ak-stats"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        data = json.load(resp)
+    if data.get("errors"):
+        raise RuntimeError(data["errors"])
+    return data
+
+
+def _read_asn(path: Path) -> dict[tuple[str, str], tuple[str, int]]:
+    out: dict[tuple[str, str], tuple[str, int]] = {}
+    if path.exists():
+        with path.open(newline="") as fh:
+            for r in csv.DictReader(fh):
+                out[(r["date"], r["asn"])] = (r["org"], int(r["requests"]))
+    return out
+
+
+def _upsert_asn(path: Path, rows: list[dict], start: str, end: str) -> None:
+    """Replace the [start, end) window in an ASN CSV (date, asn, org, requests) with fresh rows."""
+    data = {k: v for k, v in _read_asn(path).items() if not (start <= k[0] < end)}
+    for row in rows:
+        dims = row["dimensions"]
+        d, asn = dims["date"], str(dims.get("clientAsn") or "0")
+        if d >= end:
+            continue
+        org, n = data.get((d, asn), (dims.get("clientASNDescription") or "", 0))
+        data[(d, asn)] = (org, n + int(row["count"]))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["date", "asn", "org", "requests"])
+        for (d, asn), (org, n) in sorted(data.items(), key=lambda kv: (kv[0][0], -kv[1][1], kv[0][1])):
+            w.writerow([d, asn, org, n])
+
+
+def _collect_asn(p: Project, token: str, variables: dict, host: str) -> None:
+    try:
+        z = _post(token, ASN_QUERY, variables)["data"]["viewer"]["zones"]
+    except Exception as e:  # noqa: BLE001
+        print(f"  warning: cloudflare ASN skipped: {str(e)[:200]}", file=sys.stderr)
+        return
+    if not z:
+        return
+    start, end = variables["start"], variables["end"]
+    _upsert_asn(p.data_dir / f"cf_{host.replace('.', '_')}_asn.csv", z[0]["hostAsn"], start, end)
+    _upsert_asn(p.data_dir / "cf_zone_asn.csv", z[0]["zoneAsn"], start, end)
+
+
 def _read(path: Path) -> dict[tuple[str, str], int]:
     out: dict[tuple[str, str], int] = {}
     if path.exists():
@@ -73,15 +157,8 @@ def collect_cloudflare(p: Project, hosts: list[str], days: int = 7) -> dict[str,
     start = end - dt.timedelta(days=days)
     totals: dict[str, int] = {}
     for host in hosts:
-        body = json.dumps({"query": QUERY, "variables": {"zone": zone, "start": start.isoformat(),
-                                                         "end": end.isoformat(), "host": host}}).encode()
-        req = urllib.request.Request(CF_GRAPHQL, data=body, method="POST",
-                                     headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                                              "User-Agent": "ak-stats"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            data = json.load(resp)
-        if data.get("errors"):
-            raise RuntimeError(data["errors"])
+        variables = {"zone": zone, "start": start.isoformat(), "end": end.isoformat(), "host": host}
+        data = _post(token, QUERY, variables)
         zones = data["data"]["viewer"]["zones"]
         if not zones:
             continue
@@ -113,6 +190,7 @@ def collect_cloudflare(p: Project, hosts: list[str], days: int = 7) -> dict[str,
             zdata[(d, c)] = zdata.get((d, c), 0) + int(row["count"])
         _write(zpath, zdata)
         write_web_countries(p, zdata)
+        _collect_asn(p, token, variables, host)
     return totals
 
 

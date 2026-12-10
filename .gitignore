@@ -2,3 +2,8 @@
 __pycache__/
 *.pyc
 uv.lock.tmp
+
+# Organization-level data: never publish from this public repo.
+data/*/companies.csv
+data/*/cf_*_asn.csv
+private/

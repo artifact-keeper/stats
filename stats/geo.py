@@ -19,6 +19,7 @@ from pathlib import Path
 from .config import DATA_DIR, Project
 from .github import GitHub
 from . import graph
+from .companies import write_companies
 
 CACHE = DATA_DIR / "geocode_cache.csv"
 CACHE_COLS = ["query", "lat", "lon", "country", "country_code", "place"]
@@ -44,9 +45,10 @@ def _norm(loc: str) -> str:
     return loc
 
 
-def people(gh: GitHub, p: Project) -> tuple[dict[str, str], set[str], set[str], set[str]]:
-    """Return (login -> normalised location) plus the stargazer, forker and contributor login sets."""
+def people(gh: GitHub, p: Project) -> tuple[dict[str, str], dict[str, str], set[str], set[str], set[str]]:
+    """Return (login -> normalised location), (login -> raw company) and the stargazer, forker, contributor sets."""
     locs: dict[str, str] = {}
+    comps: dict[str, str] = {}
     stars: set[str] = set()
     forks: set[str] = set()
     contribs: set[str] = set()
@@ -54,15 +56,21 @@ def people(gh: GitHub, p: Project) -> tuple[dict[str, str], set[str], set[str], 
         stars.add(person.login)
         if person.location and _norm(person.location):
             locs[person.login] = _norm(person.location)
+        if person.company:
+            comps[person.login] = person.company
     for _, person in graph.forks(gh, p.github):
         forks.add(person.login)
         if person.location and _norm(person.location):
             locs[person.login] = _norm(person.location)
+        if person.company:
+            comps[person.login] = person.company
     for person in graph.contributors(gh, p.github):
         contribs.add(person.login)
         if person.location and _norm(person.location):
             locs[person.login] = _norm(person.location)
-    return locs, stars, forks, contribs
+        if person.company:
+            comps[person.login] = person.company
+    return locs, comps, stars, forks, contribs
 
 
 def _load_cache() -> dict[str, dict]:
@@ -141,7 +149,8 @@ def ensure_geocoded(queries: set[str]) -> dict[str, dict]:
 
 
 def build_geo(gh: GitHub, p: Project) -> dict:
-    locs, star_set, fork_set, contrib_set = people(gh, p)
+    locs, comps, star_set, fork_set, contrib_set = people(gh, p)
+    companies_total = write_companies(p, comps, star_set, fork_set, contrib_set)
     cache = ensure_geocoded(set(locs.values()))
 
     # Aggregate to places (lat/lon rounded) and to countries. No logins are written out.
@@ -178,6 +187,8 @@ def build_geo(gh: GitHub, p: Project) -> dict:
         "contributors_located": sum(1 for c in contrib_set if c in locs and cache.get(locs[c], {}).get("lat")),
         "people_with_location": len(locs),
         "people_located": located,
+        "people_with_company": len(comps),
+        "companies": companies_total,
         "countries": [{"code": c, "name": country_names[c], "people": n} for c, n in countries.most_common()],
         "places": sorted(places.values(), key=lambda e: -(e["stargazers"] + e["forkers"] + e["contributors"])),
     }
