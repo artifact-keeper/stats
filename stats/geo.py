@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -56,20 +57,18 @@ def people(gh: GitHub, p: Project) -> tuple[dict[str, str], dict[str, str], set[
         stars.add(person.login)
         if person.location and _norm(person.location):
             locs[person.login] = _norm(person.location)
-        if person.company:
-            comps[person.login] = person.company
     for _, person in graph.forks(gh, p.github):
         forks.add(person.login)
         if person.location and _norm(person.location):
             locs[person.login] = _norm(person.location)
-        if person.company:
-            comps[person.login] = person.company
     for person in graph.contributors(gh, p.github):
         contribs.add(person.login)
         if person.location and _norm(person.location):
             locs[person.login] = _norm(person.location)
-        if person.company:
-            comps[person.login] = person.company
+    try:
+        comps.update(graph.companies(gh, sorted(stars | forks | contribs)))
+    except Exception as e:  # noqa: BLE001
+        print(f"  warning: companies skipped: {str(e)[:300]}", file=sys.stderr)
     return locs, comps, stars, forks, contribs
 
 
