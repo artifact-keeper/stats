@@ -1299,6 +1299,8 @@ date,metric,value
 2026-12-08,views,593
 2026-12-08,views_unique,196
 2026-12-08,watchers,7
+2026-12-09,clones,4909
+2026-12-09,clones_unique,143
 2026-12-09,closed_issues,3083
 2026-12-09,contributors,96
 2026-12-09,discussions,76
@@ -1314,6 +1316,8 @@ date,metric,value
 2026-12-09,release_downloads,9823
 2026-12-09,releases,67
 2026-12-09,stars,1390
+2026-12-09,views,556
+2026-12-09,views_unique,238
 2026-12-09,watchers,7
 2026-12-10,closed_issues,3090
 2026-12-10,contributors,96
@@ -1331,3 +1335,19 @@ date,metric,value
 2026-12-10,releases,69
 2026-12-10,stars,1397
 2026-12-10,watchers,7
+2026-12-11,closed_issues,3119
+2026-12-11,contributors,97
+2026-12-11,discussions,76
+2026-12-11,docker_pulls:artifactkeeper/backend,242719
+2026-12-11,docker_pulls:artifactkeeper/openscap,193388
+2026-12-11,docker_pulls:artifactkeeper/scanner-adapter,128770
+2026-12-11,docker_pulls:artifactkeeper/web,64773
+2026-12-11,docker_pulls_total,629650
+2026-12-11,forks,201
+2026-12-11,merged_prs,3214
+2026-12-11,open_issues,347
+2026-12-11,open_prs,57
+2026-12-11,release_downloads,10031
+2026-12-11,releases,69
+2026-12-11,stars,1401
+2026-12-11,watchers,7
