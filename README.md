@@ -11,7 +11,7 @@ Adoption and community metrics for Artifact Keeper open-source projects, collect
 [a GitHub Actions workflow](.github/workflows/update.yml) and committed back to this repo.
 Charts and numbers below regenerate on every run.
 
-Last updated: **2026-12-26 13:21 UTC**
+Last updated: **2026-12-27 13:31 UTC**
 
 Data lives in [`data/`](data/) as plain CSV so it can be dropped into a spreadsheet or deck.
 Chart images are in [`charts/`](charts/) as PNG and SVG. Machine-readable latest numbers are in
@@ -24,18 +24,18 @@ Repository: [artifact-keeper/artifact-keeper](https://github.com/artifact-keeper
 
 | Metric | Now | 30-day change |
 |---|---:|---:|
-| GitHub stars | 1,467 | +132 |
-| Forks | 220 | +28 |
+| GitHub stars | 1,471 | +132 |
+| Forks | 221 | +29 |
 | Contributors | 99 | +7 |
-| Docker Hub pulls (all images) | 716,398 | +176,003 |
-| Docker Hub pulls (`backend`) | 276,229 | +65,767 |
-| Binary release downloads | 14,215 | +4,924 |
+| Docker Hub pulls (all images) | 717,316 | +175,985 |
+| Docker Hub pulls (`backend`) | 276,585 | +65,574 |
+| Binary release downloads | 14,246 | +4,939 |
 | Stable releases shipped | 77 | +13 |
-| Merged pull requests | 3,337 | +335 |
-| Closed issues | 3,267 | +373 |
+| Merged pull requests | 3,339 | +333 |
+| Closed issues | 3,268 | +370 |
 | Discussions | 78 | +2 |
-| Unique visitors, last 28 days | 5,858 |  |
-| Unique git cloners, last 28 days | 5,687 |  |
+| Unique visitors, last 28 days | 5,900 |  |
+| Unique git cloners, last 28 days | 5,745 |  |
 
 30-day change needs 30 days of snapshots; it fills in as history accumulates.
 
