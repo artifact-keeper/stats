@@ -1,73 +1,73 @@
 {
  "source": "Cloudflare zone analytics, client requests by country (excludes Worker subrequests)",
  "days": 27,
- "start": "2026-12-04",
- "end": "2026-12-30",
- "total": 1432787,
+ "start": "2026-12-05",
+ "end": "2026-12-31",
+ "total": 1407697,
  "countries": [
   {
    "code": "US",
-   "requests": 470428
+   "requests": 466479
   },
   {
    "code": "NL",
-   "requests": 137326
+   "requests": 130145
   },
   {
    "code": "DE",
-   "requests": 123984
+   "requests": 123746
   },
   {
    "code": "CN",
-   "requests": 57517
+   "requests": 54806
   },
   {
    "code": "BR",
-   "requests": 51958
+   "requests": 51284
   },
   {
    "code": "FR",
-   "requests": 46889
-  },
-  {
-   "code": "BE",
-   "requests": 36889
+   "requests": 49728
   },
   {
    "code": "GB",
-   "requests": 36647
+   "requests": 35863
   },
   {
    "code": "CZ",
-   "requests": 34629
+   "requests": 34495
+  },
+  {
+   "code": "BE",
+   "requests": 32058
   },
   {
    "code": "RO",
-   "requests": 28260
+   "requests": 31018
   },
   {
    "code": "PL",
-   "requests": 26074
+   "requests": 26044
   },
   {
    "code": "RU",
-   "requests": 25898
+   "requests": 25450
   },
   {
    "code": "JP",
-   "requests": 25508
+   "requests": 25288
   },
   {
    "code": "IN",
-   "requests": 24092
+   "requests": 23636
   },
   {
    "code": "SG",
-   "requests": 21847
+   "requests": 21997
   },
   {
    "code": "IE",
-   "requests": 18417
+   "requests": 18675
   },
   {
    "code": "BA",
@@ -75,167 +75,167 @@
   },
   {
    "code": "CA",
-   "requests": 17030
-  },
-  {
-   "code": "CH",
-   "requests": 16195
+   "requests": 16802
   },
   {
    "code": "IT",
-   "requests": 16092
+   "requests": 15187
   },
   {
-   "code": "ES",
-   "requests": 12111
-  },
-  {
-   "code": "SE",
-   "requests": 11410
-  },
-  {
-   "code": "ZA",
-   "requests": 11318
+   "code": "CH",
+   "requests": 15151
   },
   {
    "code": "FI",
-   "requests": 11287
+   "requests": 12255
+  },
+  {
+   "code": "ZA",
+   "requests": 11238
+  },
+  {
+   "code": "SE",
+   "requests": 11232
   },
   {
    "code": "EE",
-   "requests": 10739
+   "requests": 10383
   },
   {
    "code": "UA",
-   "requests": 9634
+   "requests": 9542
   },
   {
    "code": "VN",
-   "requests": 9197
+   "requests": 9227
   },
   {
    "code": "MX",
-   "requests": 8576
+   "requests": 8605
   },
   {
-   "code": "AT",
-   "requests": 8159
+   "code": "ES",
+   "requests": 8385
   },
   {
    "code": "NO",
-   "requests": 8152
+   "requests": 7335
   },
   {
    "code": "AU",
-   "requests": 7363
+   "requests": 7163
+  },
+  {
+   "code": "AT",
+   "requests": 7089
   },
   {
    "code": "NZ",
-   "requests": 6708
+   "requests": 6724
   },
   {
    "code": "KR",
-   "requests": 6481
+   "requests": 6439
   },
   {
    "code": "HK",
-   "requests": 6210
-  },
-  {
-   "code": "TR",
-   "requests": 4232
+   "requests": 6295
   },
   {
    "code": "TW",
-   "requests": 4206
+   "requests": 3986
   },
   {
    "code": "KZ",
-   "requests": 3712
-  },
-  {
-   "code": "DK",
-   "requests": 3334
+   "requests": 3710
   },
   {
    "code": "ID",
-   "requests": 3228
+   "requests": 3281
+  },
+  {
+   "code": "DK",
+   "requests": 3258
   },
   {
    "code": "LU",
    "requests": 3190
   },
   {
+   "code": "CO",
+   "requests": 2967
+  },
+  {
    "code": "IL",
-   "requests": 2857
+   "requests": 2905
   },
   {
    "code": "IR",
-   "requests": 2852
-  },
-  {
-   "code": "CO",
-   "requests": 2819
+   "requests": 2835
   },
   {
    "code": "PT",
-   "requests": 2802
+   "requests": 2813
+  },
+  {
+   "code": "TR",
+   "requests": 2669
   },
   {
    "code": "HU",
-   "requests": 2687
+   "requests": 2642
   },
   {
    "code": "AE",
-   "requests": 2681
-  },
-  {
-   "code": "AM",
-   "requests": 2276
+   "requests": 2628
   },
   {
    "code": "MY",
-   "requests": 1986
+   "requests": 2091
   },
   {
    "code": "MA",
-   "requests": 1837
+   "requests": 1987
   },
   {
    "code": "AR",
-   "requests": 1647
+   "requests": 1661
   },
   {
-   "code": "T1",
-   "requests": 1555
+   "code": "LT",
+   "requests": 1531
   },
   {
    "code": "KG",
    "requests": 1496
   },
   {
-   "code": "LV",
-   "requests": 1451
+   "code": "T1",
+   "requests": 1487
   },
   {
    "code": "CY",
-   "requests": 1409
+   "requests": 1373
   },
   {
    "code": "SA",
    "requests": 1262
   },
   {
-   "code": "LT",
-   "requests": 1209
+   "code": "LV",
+   "requests": 1180
   },
   {
    "code": "CL",
-   "requests": 1136
+   "requests": 1135
+  },
+  {
+   "code": "AM",
+   "requests": 1075
   },
   {
    "code": "TH",
-   "requests": 1070
+   "requests": 1030
   },
   {
    "code": "ME",
@@ -243,43 +243,47 @@
   },
   {
    "code": "BY",
-   "requests": 949
+   "requests": 950
+  },
+  {
+   "code": "MM",
+   "requests": 898
   },
   {
    "code": "PH",
-   "requests": 862
+   "requests": 855
   },
   {
    "code": "EC",
-   "requests": 759
-  },
-  {
-   "code": "BG",
-   "requests": 700
-  },
-  {
-   "code": "GE",
-   "requests": 696
+   "requests": 734
   },
   {
    "code": "EG",
-   "requests": 635
+   "requests": 696
+  },
+  {
+   "code": "BG",
+   "requests": 687
+  },
+  {
+   "code": "GE",
+   "requests": 684
   },
   {
    "code": "TG",
-   "requests": 533
+   "requests": 535
   },
   {
    "code": "RS",
-   "requests": 521
-  },
-  {
-   "code": "SK",
    "requests": 509
   },
   {
    "code": "MK",
-   "requests": 494
+   "requests": 496
+  },
+  {
+   "code": "SK",
+   "requests": 495
   },
   {
    "code": "GR",
@@ -287,27 +291,27 @@
   },
   {
    "code": "VE",
-   "requests": 461
+   "requests": 467
+  },
+  {
+   "code": "LI",
+   "requests": 422
   },
   {
    "code": "SM",
    "requests": 418
   },
   {
-   "code": "HR",
-   "requests": 403
-  },
-  {
    "code": "KW",
-   "requests": 403
+   "requests": 405
   },
   {
    "code": "QA",
    "requests": 403
   },
   {
-   "code": "LI",
-   "requests": 385
+   "code": "HR",
+   "requests": 368
   },
   {
    "code": "GG",
@@ -315,15 +319,15 @@
   },
   {
    "code": "BD",
-   "requests": 283
+   "requests": 315
   },
   {
    "code": "PE",
-   "requests": 275
+   "requests": 282
   },
   {
    "code": "SI",
-   "requests": 244
+   "requests": 245
   },
   {
    "code": "IQ",
@@ -331,7 +335,7 @@
   },
   {
    "code": "DZ",
-   "requests": 196
+   "requests": 195
   },
   {
    "code": "NG",
@@ -339,7 +343,7 @@
   },
   {
    "code": "UZ",
-   "requests": 160
+   "requests": 155
   },
   {
    "code": "KH",
@@ -347,7 +351,7 @@
   },
   {
    "code": "AL",
-   "requests": 144
+   "requests": 145
   },
   {
    "code": "PA",
@@ -358,12 +362,12 @@
    "requests": 126
   },
   {
-   "code": "TN",
-   "requests": 116
+   "code": "PK",
+   "requests": 103
   },
   {
-   "code": "PK",
-   "requests": 98
+   "code": "JO",
+   "requests": 102
   },
   {
    "code": "KE",
@@ -378,24 +382,20 @@
    "requests": 90
   },
   {
-   "code": "NP",
+   "code": "TN",
    "requests": 86
   },
   {
    "code": "MD",
-   "requests": 75
+   "requests": 77
   },
   {
-   "code": "JO",
-   "requests": 68
+   "code": "DO",
+   "requests": 62
   },
   {
    "code": "LK",
    "requests": 62
-  },
-  {
-   "code": "DO",
-   "requests": 60
   },
   {
    "code": "SV",
@@ -418,6 +418,10 @@
    "requests": 46
   },
   {
+   "code": "UY",
+   "requests": 44
+  },
+  {
    "code": "ET",
    "requests": 40
   },
@@ -430,10 +434,6 @@
    "requests": 37
   },
   {
-   "code": "UY",
-   "requests": 30
-  },
-  {
    "code": "LY",
    "requests": 30
   },
@@ -442,8 +442,12 @@
    "requests": 26
   },
   {
+   "code": "TD",
+   "requests": 26
+  },
+  {
    "code": "AZ",
-   "requests": 25
+   "requests": 24
   },
   {
    "code": "CR",
@@ -454,20 +458,24 @@
    "requests": 20
   },
   {
+   "code": "NP",
+   "requests": 16
+  },
+  {
+   "code": "CD",
+   "requests": 16
+  },
+  {
+   "code": "GA",
+   "requests": 15
+  },
+  {
    "code": "MQ",
    "requests": 15
   },
   {
-   "code": "CD",
-   "requests": 15
-  },
-  {
-   "code": "GA",
-   "requests": 14
-  },
-  {
    "code": "OM",
-   "requests": 11
+   "requests": 13
   },
   {
    "code": "JM",
@@ -487,6 +495,10 @@
   },
   {
    "code": "ZM",
+   "requests": 5
+  },
+  {
+   "code": "CI",
    "requests": 5
   },
   {
@@ -510,11 +522,11 @@
    "requests": 4
   },
   {
-   "code": "CI",
+   "code": "BF",
    "requests": 4
   },
   {
-   "code": "BF",
+   "code": "MT",
    "requests": 4
   },
   {
@@ -534,12 +546,8 @@
    "requests": 3
   },
   {
-   "code": "MM",
-   "requests": 3
-  },
-  {
-   "code": "MT",
-   "requests": 3
+   "code": "GP",
+   "requests": 2
   },
   {
    "code": "DM",
@@ -574,10 +582,6 @@
    "requests": 2
   },
   {
-   "code": "GP",
-   "requests": 1
-  },
-  {
    "code": "BN",
    "requests": 1
   },
@@ -607,6 +611,10 @@
   },
   {
    "code": "GD",
+   "requests": 1
+  },
+  {
+   "code": "SL",
    "requests": 1
   }
  ]
